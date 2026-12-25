@@ -1,0 +1,43 @@
+{
+  "mode": "full_unlimited",
+  "rawTokens": 111,
+  "distilledTokens": 402,
+  "compressionPct": 0,
+  "kbRules": [
+    {
+      "rule_id": "KB-001",
+      "source": "1.1 Scope (L6–9)",
+      "status": "INVARIANT",
+      "specification": "Intermediate chunks stay strictly in memory.",
+      "engine_check": "Verify sec_1_1_scope [architecture_overview]"
+    }
+  ],
+  "ambiguities": [],
+  "nearDuplicates": [],
+  "codeAuditFindings": [],
+  "symbolDependencies": [],
+  "todoAndAlerts": [],
+  "pathsAndUrls": [
+    "llm_ready.md",
+    "skeleton.md",
+    "blueprint.json"
+  ],
+  "qaPairs": [
+    {
+      "q": "What does \"1 Overview\" specify or implement?",
+      "a": "This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.",
+      "sourceNodeId": "sec_1_overview"
+    },
+    {
+      "q": "What does \"1.1 Scope\" specify or implement?",
+      "a": "Intermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced. Rules: Intermediate chunks stay strictly in memory.",
+      "sourceNodeId": "sec_1_1_scope"
+    },
+    {
+      "q": "What does \"§ 2.1 Security Controls\" specify or implement?",
+      "a": "All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.",
+      "sourceNodeId": "sec_2_1_security_controls"
+    }
+  ],
+  "distilledMarkdown": "# Sample §/TOC Architecture Spec — Distilled (full_unlimited)\n\n> 1 Overview: This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n\n## Executive & Architecture Summary\n- **1 Overview**: This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n- **1 Overview > 1.1 Scope**: Intermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.\n- **1 Overview > § 2.1 Security Controls**: All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.\n\n## Knowledge-Base Rules (`RULE_ID` Schema)\n- **KB-001** [INVARIANT] (1.1 Scope (L6–9)): Intermediate chunks stay strictly in memory. — *Check: Verify sec_1_1_scope [architecture_overview]*\n\n## Ambiguities, Unresolved Referents & Contradictions\n- 0 ambiguities or conflicting specs detected.\n\n## Code Symbols & Cross-Section Dependencies\n- No code symbols extracted.\n\n## Quantitative Specs, Metrics & Domain Glossary\n- **Specs & Metrics (1):** O(1)\n- **Domain Terms (15):** This, Blueprint, First, Hierarchical, RAG, Ingestion, Intermediate, Only, llm_ready, All, LLM, Map, HTTP, CharRange, LineRange\n- **Files, Paths & URLs (3):** llm_ready.md, skeleton.md, blueprint.json\n\n## Distilled Q&A Context Pack\n### Q1: What does \"1 Overview\" specify or implement?\nThis specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n\n### Q2: What does \"1.1 Scope\" specify or implement?\nIntermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced. Rules: Intermediate chunks stay strictly in memory.\n\n### Q3: What does \"§ 2.1 Security Controls\" specify or implement?\nAll LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.\n"
+}

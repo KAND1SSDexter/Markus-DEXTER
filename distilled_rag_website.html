@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample §/TOC Architecture Spec — Distilled RAG Knowledge Website</title>
+  <style>
+    :root { --bg:#020617; --panel:#0f172a; --card:#091124; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --cyan:#22d3ee; --emerald:#34d399; --amber:#fbbf24; --indigo:#818cf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); display:flex; flex-direction:column; min-height:100vh; }
+    header { padding:14px 20px; border-bottom:1px solid var(--border); background:var(--panel); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    header h1 { margin:0; font-size:16px; color:var(--cyan); }
+    .badges { display:flex; gap:8px; flex-wrap:wrap; font-size:11px; font-family:ui-monospace, monospace; }
+    .badge { padding:3px 8px; border-radius:999px; background:#082f49; border:1px solid #0e7490; color:#67e8f9; }
+    .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    input, select, button { background:#020617; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:12px; }
+    button { cursor:pointer; font-weight:700; }
+    button.primary { background:linear-gradient(90deg, var(--emerald), var(--cyan)); color:#020617; border:none; }
+    main { display:grid; grid-template-columns:300px 1fr; flex:1; min-height:0; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } }
+    aside { border-right:1px solid var(--border); background:var(--card); padding:12px; overflow:auto; max-height:calc(100vh - 68px); }
+    .sec-btn { width:100%; text-align:left; margin-bottom:6px; padding:8px 10px; border-radius:10px; background:#0f172a; border:1px solid var(--border); color:var(--text); display:flex; flex-direction:column; gap:3px; }
+    .sec-btn.active { border-color:var(--cyan); background:#082f49; }
+    .sec-meta { font-size:10px; color:var(--muted); font-family:ui-monospace, monospace; }
+    section.content { padding:16px 20px; overflow:auto; max-height:calc(100vh - 68px); display:flex; flex-direction:column; gap:14px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab.active { background:var(--cyan); color:#020617; border-color:var(--cyan); }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; }
+    pre { margin:0; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, monospace; font-size:12px; line-height:1.5; background:#020617; border:1px solid var(--border); padding:12px; border-radius:10px; overflow:auto; }
+    .chunk-card { background:#020617; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; }
+    .pill { display:inline-block; font-size:10px; font-family:ui-monospace, monospace; padding:2px 7px; border-radius:6px; margin-right:6px; background:#1e1b4b; color:#c7d2fe; border:1px solid #4338ca; }
+    .pill.code { background:#064e3b; color:#6ee7b7; border-color:#047857; }
+    .pill.rule { background:#451a03; color:#fcd34d; border-color:#b45309; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Sample §/TOC Architecture Spec</h1>
+      <div class="badges" id="statsBar"></div>
+    </div>
+    <div class="controls">
+      <input id="searchBox" type="search" placeholder="Search sections, code, symbols, rules..." />
+      <select id="expandSelect">
+        <option value="parent">Expand: Full Parent</option>
+        <option value="section">Expand: Exact Section</option>
+        <option value="neighbors">Expand: Neighbors (±1)</option>
+      </select>
+      <button class="primary" id="downloadJsonBtn">Download blueprint.json</button>
+    </div>
+  </header>
+  <main>
+    <aside id="sidebar"></aside>
+    <section class="content">
+      <div class="tabs">
+        <button class="tab active" data-tab="explorer">Section &amp; Context Explorer</button>
+        <button class="tab" data-tab="distilled">Distilled Studio (0% Saved)</button>
+        <button class="tab" data-tab="chunks">Code &amp; Chunk Inspector</button>
+        <button class="tab" data-tab="skeleton">skeleton.md</button>
+        <button class="tab" data-tab="llm">llm_ready.md</button>
+      </div>
+      <div id="mainView"></div>
+    </section>
+  </main>
+  <script id="rag-data" type="application/json">{"metadata":{"title":"Sample §/TOC Architecture Spec","source_file":"sample_spec.txt","total_sections":3,"total_chunks":3,"total_tokens":111,"chunk_mode":"unlimited_whole_section","max_tokens_per_chunk":null,"dry_run":true},"global_summary":"1 Overview: This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.","taxonomy":["1 Overview [architecture_overview]","1.1 Scope [architecture_overview]","§ 2.1 Security Controls [security_and_guardrails]"],"cross_references":[],"nodes":[{"node_id":"sec_1_overview","title":"1 Overview","level":1,"parent_id":null,"hierarchy_path":"1 Overview","summary":"This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.","distilled_facts":["This specification defines the Blueprint-First Hierarchical RAG Ingestion engine.","It prioritizes document structure over arbitrary fixed-width cuts."],"rules_and_constraints":[],"metrics_and_specs":["O(1)"],"code_symbols":[],"key_terms":["This","Blueprint","First","Hierarchical","RAG","Ingestion","Intermediate","Only","llm_ready","All","LLM","Map","HTTP","CharRange","LineRange"],"section_role":"architecture_overview","word_count":65,"token_count":111,"char_range":{"start":0,"end":192},"line_range":{"start":1,"end":4},"chunk_ids":["sec_1_overview__c0"],"children":[{"node_id":"sec_1_1_scope","title":"1.1 Scope","level":2,"parent_id":"sec_1_overview","hierarchy_path":"1 Overview \u003e 1.1 Scope","summary":"Intermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.","distilled_facts":["Intermediate chunks stay strictly in memory.","Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced."],"rules_and_constraints":["Intermediate chunks stay strictly in memory."],"metrics_and_specs":[],"code_symbols":[],"key_terms":["Intermediate","Only","llm_ready"],"section_role":"architecture_overview","word_count":16,"token_count":29,"char_range":{"start":193,"end":369},"line_range":{"start":6,"end":9},"chunk_ids":["sec_1_1_scope__c0"],"children":[]},{"node_id":"sec_2_1_security_controls","title":"§ 2.1 Security Controls","level":2,"parent_id":"sec_1_overview","hierarchy_path":"1 Overview \u003e § 2.1 Security Controls","summary":"All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.","distilled_facts":["All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses.","CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md."],"rules_and_constraints":[],"metrics_and_specs":["O(1)"],"code_symbols":[],"key_terms":["All","LLM","Map","HTTP","CharRange","LineRange","llm_ready"],"section_role":"security_and_guardrails","word_count":32,"token_count":52,"char_range":{"start":370,"end":681},"line_range":{"start":11,"end":14},"chunk_ids":["sec_2_1_security_controls__c0"],"children":[]}]},{"node_id":"sec_1_1_scope","title":"1.1 Scope","level":2,"parent_id":"sec_1_overview","hierarchy_path":"1 Overview \u003e 1.1 Scope","summary":"Intermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.","distilled_facts":["Intermediate chunks stay strictly in memory.","Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced."],"rules_and_constraints":["Intermediate chunks stay strictly in memory."],"metrics_and_specs":[],"code_symbols":[],"key_terms":["Intermediate","Only","llm_ready"],"section_role":"architecture_overview","word_count":16,"token_count":29,"char_range":{"start":193,"end":369},"line_range":{"start":6,"end":9},"chunk_ids":["sec_1_1_scope__c0"],"children":[]},{"node_id":"sec_2_1_security_controls","title":"§ 2.1 Security Controls","level":2,"parent_id":"sec_1_overview","hierarchy_path":"1 Overview \u003e § 2.1 Security Controls","summary":"All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.","distilled_facts":["All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses.","CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md."],"rules_and_constraints":[],"metrics_and_specs":["O(1)"],"code_symbols":[],"key_terms":["All","LLM","Map","HTTP","CharRange","LineRange","llm_ready"],"section_role":"security_and_guardrails","word_count":32,"token_count":52,"char_range":{"start":370,"end":681},"line_range":{"start":11,"end":14},"chunk_ids":["sec_2_1_security_controls__c0"],"children":[]}],"chunks":[{"chunk_id":"sec_1_overview__c0","parent_id":null,"node_id":"sec_1_overview","order_index":0,"level":1,"title":"1 Overview","hierarchy_path":"1 Overview","text":"\u003c!-- node:sec_1_overview --\u003e\n# 1 Overview\n\nThis specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.","token_count":30,"char_range":{"start":0,"end":191},"line_range":{"start":1,"end":4},"chunk_kind":"technical_prose","detected_languages":["Markdown"],"defined_symbols":[],"chunk_purpose":"Structured prose \u0026 technical context for '1 Overview'."},{"chunk_id":"sec_1_1_scope__c0","parent_id":"sec_1_overview","node_id":"sec_1_1_scope","order_index":1,"level":2,"title":"1.1 Scope","hierarchy_path":"1 Overview \u003e 1.1 Scope","text":"\u003c!-- node:sec_1_1_scope --\u003e\n## 1.1 Scope\n\nIntermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.","token_count":29,"char_range":{"start":193,"end":368},"line_range":{"start":6,"end":9},"chunk_kind":"technical_prose","detected_languages":["Markdown"],"defined_symbols":[],"chunk_purpose":"Structured prose \u0026 technical context for '1.1 Scope'."},{"chunk_id":"sec_2_1_security_controls__c0","parent_id":"sec_1_overview","node_id":"sec_2_1_security_controls","order_index":2,"level":2,"title":"§ 2.1 Security Controls","hierarchy_path":"1 Overview \u003e § 2.1 Security Controls","text":"\u003c!-- node:sec_2_1_security_controls --\u003e\n## § 2.1 Security Controls\n\nAll LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.","token_count":52,"char_range":{"start":370,"end":680},"line_range":{"start":11,"end":14},"chunk_kind":"technical_prose","detected_languages":["Markdown"],"defined_symbols":[],"chunk_purpose":"Structured prose \u0026 technical context for '§ 2.1 Security Controls'."}],"insights":{"mode":"full_unlimited","rawTokens":111,"distilledTokens":402,"compressionPct":0,"kbRules":[{"rule_id":"KB-001","source":"1.1 Scope (L6–9)","status":"INVARIANT","specification":"Intermediate chunks stay strictly in memory.","engine_check":"Verify sec_1_1_scope [architecture_overview]"}],"ambiguities":[],"nearDuplicates":[],"codeAuditFindings":[],"symbolDependencies":[],"todoAndAlerts":[],"pathsAndUrls":["llm_ready.md","skeleton.md","blueprint.json"],"qaPairs":[{"q":"What does \"1 Overview\" specify or implement?","a":"This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.","sourceNodeId":"sec_1_overview"},{"q":"What does \"1.1 Scope\" specify or implement?","a":"Intermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced. Rules: Intermediate chunks stay strictly in memory.","sourceNodeId":"sec_1_1_scope"},{"q":"What does \"§ 2.1 Security Controls\" specify or implement?","a":"All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.","sourceNodeId":"sec_2_1_security_controls"}],"distilledMarkdown":"# Sample §/TOC Architecture Spec — Distilled (full_unlimited)\n\n\u003e 1 Overview: This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n\n## Executive \u0026 Architecture Summary\n- **1 Overview**: This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n- **1 Overview \u003e 1.1 Scope**: Intermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.\n- **1 Overview \u003e § 2.1 Security Controls**: All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.\n\n## Knowledge-Base Rules (`RULE_ID` Schema)\n- **KB-001** [INVARIANT] (1.1 Scope (L6–9)): Intermediate chunks stay strictly in memory. — *Check: Verify sec_1_1_scope [architecture_overview]*\n\n## Ambiguities, Unresolved Referents \u0026 Contradictions\n- 0 ambiguities or conflicting specs detected.\n\n## Code Symbols \u0026 Cross-Section Dependencies\n- No code symbols extracted.\n\n## Quantitative Specs, Metrics \u0026 Domain Glossary\n- **Specs \u0026 Metrics (1):** O(1)\n- **Domain Terms (15):** This, Blueprint, First, Hierarchical, RAG, Ingestion, Intermediate, Only, llm_ready, All, LLM, Map, HTTP, CharRange, LineRange\n- **Files, Paths \u0026 URLs (3):** llm_ready.md, skeleton.md, blueprint.json\n\n## Distilled Q\u0026A Context Pack\n### Q1: What does \"1 Overview\" specify or implement?\nThis specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n\n### Q2: What does \"1.1 Scope\" specify or implement?\nIntermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced. Rules: Intermediate chunks stay strictly in memory.\n\n### Q3: What does \"§ 2.1 Security Controls\" specify or implement?\nAll LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.\n"},"skeletonMd":"# Sample §/TOC Architecture Spec — Distilled Context Blueprint\n\n\u003e 1 Overview: This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n\n- **Sections:** 3 | **Chunks:** 3 | **Tokens:** 111 | **Cross-Refs:** 0\n- **Global Metrics \u0026 Specs (1):** O(1)\n\n## Critical Rules \u0026 Constraints\n- Intermediate chunks stay strictly in memory.\n\n## Hierarchical Section Breakdown\n\n## 1 Overview (`sec_1_overview` · L1–4 · ~111 tok · architecture_overview)\n- **Context:** This specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n  - This specification defines the Blueprint-First Hierarchical RAG Ingestion engine.\n  - It prioritizes document structure over arbitrary fixed-width cuts.\n- **Specs \u0026 Metrics:** O(1)\n- **Key Terms:** This, Blueprint, First, Hierarchical, RAG, Ingestion, Intermediate, Only, llm_ready, All, LLM, Map, HTTP, CharRange, LineRange\n\n### 1.1 Scope (`sec_1_1_scope` · L6–9 · ~29 tok · architecture_overview)\n- **Context:** Intermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.\n  - Intermediate chunks stay strictly in memory.\n  - Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.\n- **Rules / Constraints:** Intermediate chunks stay strictly in memory.\n- **Key Terms:** Intermediate, Only, llm_ready\n\n### § 2.1 Security Controls (`sec_2_1_security_controls` · L11–14 · ~52 tok · security_and_guardrails)\n- **Context:** All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.\n  - All LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses.\n  - CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.\n- **Specs \u0026 Metrics:** O(1)\n- **Key Terms:** All, LLM, Map, HTTP, CharRange, LineRange, llm_ready\n","llmReadyMd":"\u003c!-- node:sec_1_overview --\u003e\n# 1 Overview\n\nThis specification defines the Blueprint-First Hierarchical RAG Ingestion engine. It prioritizes document structure over arbitrary fixed-width cuts.\n\n\u003c!-- node:sec_1_1_scope --\u003e\n## 1.1 Scope\n\nIntermediate chunks stay strictly in memory. Only three final artifacts (llm_ready.md, skeleton.md, and blueprint.json) are produced.\n\n\u003c!-- node:sec_2_1_security_controls --\u003e\n## § 2.1 Security Controls\n\nAll LLM Map calls run concurrently with semaphore throttling and exponential backoff on HTTP 429 and transient 5xx responses. CharRange and LineRange offsets in blueprint.json enable O(1) parent-document reassembly directly from llm_ready.md.\n"}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("rag-data").textContent);
+    let activeNodeId = DATA.nodes[0] ? DATA.nodes[0].node_id : null;
+    let activeTab = "explorer";
+    let searchTerm = "";
+
+    const statsBar = document.getElementById("statsBar");
+    const langsAll = Array.from(new Set(DATA.chunks.flatMap(c => c.detected_languages)));
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    statsBar.innerHTML = [
+      DATA.metadata.total_sections + " Sections",
+      DATA.metadata.total_chunks + " Chunks",
+      "~" + DATA.metadata.total_tokens.toLocaleString() + " Tokens",
+      "Languages: " + langsAll.join(", ")
+    ].map(t => '<span class="badge">' + esc(t) + '</span>').join("");
+
+    function reassemble(nodeId, mode) {
+      const idx = DATA.nodes.findIndex(n => n.node_id === nodeId);
+      if (idx === -1) return "";
+      const node = DATA.nodes[idx];
+      let spans = [];
+      if (mode === "section") {
+        spans.push(node.char_range);
+      } else if (mode === "parent") {
+        const pid = node.parent_id || node.node_id;
+        const pNode = DATA.nodes.find(n => n.node_id === pid) || node;
+        const family = DATA.nodes.filter(n => n.node_id === pNode.node_id || n.hierarchy_path.startsWith(pNode.hierarchy_path + " > "));
+        const start = Math.min(...family.map(n => n.char_range.start));
+        const end = Math.max(...family.map(n => n.char_range.end));
+        spans.push({ start, end });
+      } else {
+        for (let k = Math.max(0, idx - 1); k <= Math.min(DATA.nodes.length - 1, idx + 1); k++) {
+          spans.push(DATA.nodes[k].char_range);
+        }
+      }
+      spans.sort((a,b) => a.start - b.start);
+      const merged = [];
+      for (const s of spans) {
+        if (!merged.length || s.start > merged[merged.length - 1].end) merged.push({ ...s });
+        else merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, s.end);
+      }
+      return merged.map(s => DATA.llmReadyMd.slice(s.start, s.end).trim()).join("\n\n---\n\n");
+    }
+
+    function renderSidebar() {
+      const q = searchTerm.toLowerCase().trim();
+      const list = DATA.nodes.filter(n => {
+        if (!q) return true;
+        const body = DATA.llmReadyMd.slice(n.char_range.start, n.char_range.end);
+        return (n.title + " " + n.summary + " " + n.code_symbols.join(" ") + " " + body).toLowerCase().includes(q);
+      });
+      document.getElementById("sidebar").innerHTML = list.map(n => {
+        const c = DATA.chunks.find(ch => ch.node_id === n.node_id);
+        const kind = c ? c.chunk_kind : n.section_role;
+        const langs = c ? c.detected_languages.join("/") : "";
+        return '<button class="sec-btn ' + (n.node_id === activeNodeId ? 'active' : '') + '" data-node-id="' + esc(n.node_id) + '">' +
+          '<strong>' + esc(n.title) + '</strong>' +
+          '<span class="sec-meta">' + esc(kind) + (langs ? ' · ' + esc(langs) : '') + ' · ~' + n.token_count + ' tok</span>' +
+        '</button>';
+      }).join("") || '<div style="color:#94a3b8;font-size:12px;">No matching sections.</div>';
+      document.querySelectorAll("#sidebar .sec-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeNodeId = btn.getAttribute("data-node-id");
+          renderSidebar();
+          renderMain();
+        });
+      });
+    }
+
+    function renderMain() {
+      const el = document.getElementById("mainView");
+      const mode = document.getElementById("expandSelect").value;
+      if (activeTab === "skeleton") {
+        el.innerHTML = '<div class="card"><pre>' + esc(DATA.skeletonMd) + '</pre></div>';
+        return;
+      }
+      if (activeTab === "llm") {
+        el.innerHTML = '<div class="card"><pre>' + esc(DATA.llmReadyMd) + '</pre></div>';
+        return;
+      }
+      if (activeTab === "distilled") {
+        const ins = DATA.insights || { kbRules: [], ambiguities: [], symbolDependencies: [], todoAndAlerts: [], qaPairs: [], distilledMarkdown: "", compressionPct: 0 };
+        el.innerHTML =
+          '<div class="card" style="margin-bottom:10px;"><strong style="color:#fbbf24;">Distilled KB Rules (' + ins.kbRules.length + ') · Ambiguities (' + (ins.ambiguities ? ins.ambiguities.length : 0) + ') · Symbols (' + ins.symbolDependencies.length + ') · TODO/Alerts (' + ins.todoAndAlerts.length + ') · Q&amp;A (' + ins.qaPairs.length + ') · ' + ins.compressionPct + '% Saved</strong></div>' +
+          '<div class="card"><pre>' + esc(ins.distilledMarkdown) + '</pre></div>';
+        return;
+      }
+      if (activeTab === "chunks") {
+        const q = searchTerm.toLowerCase().trim();
+        const items = DATA.chunks.filter(c => !q || (c.title + " " + c.chunk_purpose + " " + c.defined_symbols.join(" ") + " " + c.text).toLowerCase().includes(q));
+        el.innerHTML = items.map(c =>
+          '<div class="chunk-card">' +
+            '<div style="margin-bottom:6px;">' +
+              '<span class="pill code">' + esc(c.chunk_kind) + '</span>' +
+              '<span class="pill">' + esc(c.detected_languages.join(", ")) + '</span>' +
+              '<strong>' + esc(c.chunk_id) + '</strong> · <span style="color:#94a3b8">L' + c.line_range.start + '–' + c.line_range.end + ' (~' + c.token_count + ' tok)</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">' + esc(c.chunk_purpose) + '</div>' +
+            (c.defined_symbols.length ? '<div style="font-size:11px;color:#22d3ee;margin-bottom:8px;">Symbols: ' + esc(c.defined_symbols.join(", ")) + '</div>' : '') +
+            '<pre>' + esc(c.text) + '</pre>' +
+          '</div>'
+        ).join("");
+        return;
+      }
+      const node = DATA.nodes.find(n => n.node_id === activeNodeId) || DATA.nodes[0];
+      if (!node) { el.innerHTML = '<div class="card">No sections found.</div>'; return; }
+      const reasm = reassemble(node.node_id, mode);
+      el.innerHTML =
+        '<div class="card">' +
+          '<div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">' + esc(node.hierarchy_path) + '</div>' +
+          '<h2 style="margin:0 0 8px 0;color:#22d3ee;font-size:16px;">' + esc(node.title) + '</h2>' +
+          '<p style="margin:0 0 10px 0;font-size:13px;line-height:1.5;">' + esc(node.summary) + '</p>' +
+          (node.rules_and_constraints.length ? '<div style="margin-bottom:8px;"><span class="pill rule">Rules</span>' + esc(node.rules_and_constraints.join(" | ")) + '</div>' : '') +
+          (node.code_symbols.length ? '<div style="margin-bottom:8px;"><span class="pill code">Symbols</span>' + esc(node.code_symbols.join(", ")) + '</div>' : '') +
+        '</div>' +
+        '<div class="card">' +
+          '<div style="font-size:12px;font-weight:700;color:#34d399;margin-bottom:8px;">Reassembled Context (' + esc(mode) + ')</div>' +
+          '<pre>' + esc(reasm) + '</pre>' +
+        '</div>';
+    }
+
+    document.getElementById("searchBox").addEventListener("input", (e) => { searchTerm = e.target.value; renderSidebar(); renderMain(); });
+    document.getElementById("expandSelect").addEventListener("change", renderMain);
+    document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderMain();
+    }));
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "blueprint.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    renderSidebar();
+    renderMain();
+  </script>
+</body>
+</html>
